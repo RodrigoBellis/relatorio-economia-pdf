@@ -6,8 +6,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      // Em dev usa o backend local (npm run dev:backend).
+      // Para apontar para producao: VITE_API_TARGET=https://relatorioeconomiapdf.onrender.com npm run dev
       "/api": {
-        target: "https://relatorioeconomiapdf.onrender.com",
+        target: process.env.VITE_API_TARGET || "http://localhost:5050",
         changeOrigin: true,
       },
     },

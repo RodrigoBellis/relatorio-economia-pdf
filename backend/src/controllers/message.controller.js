@@ -1,6 +1,6 @@
 import pdf from "pdf-parse";
 import { extrairDadosDoRelatorio } from "../services/report-data.service.js";
-import { gerarMensagem } from "../services/message-template.service.js";
+import { gerarMensagens } from "../services/message-template.service.js";
 import { validarArquivoPdf } from "../utils/pdf-validator.utils.js";
 
 export const gerarMensagemController = async (req, res) => {
@@ -23,9 +23,15 @@ export const gerarMensagemController = async (req, res) => {
       });
     }
 
+    const { whatsapp, email, resumo, campos } = gerarMensagens(dados);
+
     return res.status(200).json({
       sucesso: true,
-      mensagem: gerarMensagem(dados),
+      mensagem: whatsapp, // compatibilidade
+      mensagemWhatsapp: whatsapp,
+      mensagemEmail: email,
+      resumo,
+      campos,
       dados,
     });
   } catch (error) {
